@@ -9,6 +9,7 @@ export interface Tarefa {
   id: string;
   nome_da_tarefa: string;
   prioridade: "Baixa" | "Média" | "Alta" | null;
+  status: "Pendente" | "Completa" | null;
   deadline: string | null;
   detalhes: string | null;
   cor_flag: string | null;

@@ -30,6 +30,12 @@ export function NavBar() {
             >
               Usuários
             </Link>
+            <Link
+              href="/notificacoes"
+              className="text-gray-600 hover:text-blue-600 font-medium transition-colors"
+            >
+              🔔 Notificações
+            </Link>
 
             <div className="flex items-center gap-3 ml-2 pl-4 border-l border-gray-200">
               {user.user_metadata?.avatar_url && (

@@ -11,6 +11,11 @@ const PRIORIDADE_CORES: Record<string, string> = {
   Baixa: "bg-green-100 text-green-700",
 };
 
+const STATUS_CORES: Record<string, string> = {
+  Pendente: "bg-orange-100 text-orange-700",
+  Completa: "bg-emerald-100 text-emerald-700",
+};
+
 export default function TarefasPage() {
   const [tarefas, setTarefas] = useState<TarefaComUsuario[]>([]);
   const [loading, setLoading] = useState(true);
@@ -94,6 +99,15 @@ export default function TarefasPage() {
                         }`}
                       >
                         {t.prioridade}
+                      </span>
+                    )}
+                    {t.status && (
+                      <span
+                        className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                          STATUS_CORES[t.status] || "bg-gray-100 text-gray-600"
+                        }`}
+                      >
+                        {t.status}
                       </span>
                     )}
                   </div>

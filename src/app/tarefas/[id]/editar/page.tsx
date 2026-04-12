@@ -30,6 +30,7 @@ export default function EditarTarefaPage() {
   const [detalhes, setDetalhes] = useState("");
   const [corFlag, setCorFlag] = useState("");
   const [responsavelId, setResponsavelId] = useState("");
+  const [status, setStatus] = useState("Pendente");
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -51,6 +52,7 @@ export default function EditarTarefaPage() {
         setDetalhes(t.detalhes || "");
         setCorFlag(t.cor_flag || "");
         setResponsavelId(t.responsavel_id || "");
+        setStatus(t.status || "Pendente");
       }
 
       setUsuarios(usuariosRes.data || []);
@@ -70,6 +72,7 @@ export default function EditarTarefaPage() {
       .update({
         nome_da_tarefa: nomeDaTarefa,
         prioridade: prioridade || null,
+        status: status || "Pendente",
         deadline: deadline || null,
         detalhes: detalhes || null,
         cor_flag: corFlag || null,
@@ -153,6 +156,20 @@ export default function EditarTarefaPage() {
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Status
+          </label>
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+          >
+            <option value="Pendente">Pendente</option>
+            <option value="Completa">Completa</option>
+          </select>
         </div>
 
         <div>
