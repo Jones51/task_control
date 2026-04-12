@@ -69,7 +69,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function signOut() {
     await supabase.auth.signOut();
-    router.push("/login");
+    router.replace("/login");
+  }
+
+  const isPublicRoute = PUBLIC_ROUTES.some((route) =>
+    pathname.startsWith(route)
+  );
+
+  // Enquanto carrega, mostra loading (exceto em rotas públicas)
+  if (loading && !isPublicRoute) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-gray-500">Carregando...</p>
+      </div>
+    );
   }
 
   return (
