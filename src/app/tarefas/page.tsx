@@ -53,7 +53,7 @@ export default function TarefasPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Tarefas</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Controle de Tarefas</h1>
         <Link
           href="/tarefas/nova"
           className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium transition-colors"
