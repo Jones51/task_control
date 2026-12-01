@@ -8,6 +8,8 @@ study in the README: it shows which model did what, at what effort, and how much
 | T0 | Opus 5.5 · high (orchestrator) | — | — | — | yes | Next 16 upgrade, domain contract, tooling |
 | T4 | Sonnet 5.5 · medium | 5.3 min | 84k | 0 | yes | shadcn (Base UI) kit, theme without next-themes, app shell. Removed a junk `cn` package the shadcn CLI added on its own |
 | T3 | Opus 5.5 · medium | 6.7 min | 99k | 0 | yes | Session refresh in proxy (`getClaims`), server OAuth callback, open-redirect guard, Origin-checked sign-out, 38 tests |
+| T1 | Opus 5.5 · medium | 9.3 min | 84k | 0 | yes | 5 migrations, 31 pgTAP tests. Went beyond spec on security: only confirmed emails link to members, anonymous sign-ins blocked, `link` limited to http(s) |
+| T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
 | T3+T4 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Removed client AuthProvider; shell gets the user from the server; sign-out via form POST |
 
 ## Observations

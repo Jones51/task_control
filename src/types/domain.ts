@@ -15,6 +15,12 @@ export const isoDateSchema = z.iso.date();
 /** Hex color used for the visual flag on a task, e.g. "#EF4444". */
 export const flagColorSchema = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
+/**
+ * External link on a task. Only http(s), so a stored link can never be a
+ * `javascript:` URL. Mirrors the CHECK constraint on tasks.link.
+ */
+export const linkSchema = z.url({ protocol: /^https?$/i }).max(2048);
+
 /** 1 = high, 2 = medium, 3 = low. */
 export const prioritySchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 export type Priority = z.infer<typeof prioritySchema>;
@@ -69,7 +75,7 @@ export const taskSchema = z.object({
   priority: prioritySchema.nullable(),
   flagColor: flagColorSchema.nullable(),
   deadline: isoDateSchema.nullable(),
-  link: z.url().nullable(),
+  link: linkSchema.nullable(),
   createdAt: z.iso.datetime({ offset: true }),
   updatedAt: z.iso.datetime({ offset: true }),
 });
@@ -85,7 +91,7 @@ export const taskInputSchema = z.object({
   priority: prioritySchema.nullable().default(null),
   flagColor: flagColorSchema.nullable().default(null),
   deadline: isoDateSchema.nullable().default(null),
-  link: z.url().nullable().default(null),
+  link: linkSchema.nullable().default(null),
 });
 export type TaskInput = z.infer<typeof taskInputSchema>;
 

@@ -40,7 +40,7 @@ the AWS SES integration removed.
 ## ⬜ T0.5 — Infrastructure · owner + orchestrator
 New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI linked to the repo.
 
-## ⬜ T1 — Database schema and RLS · Opus medium
+## ✅ T1 — Database schema and RLS · Opus medium
 **Owns:** `supabase/migrations/**`, `supabase/config.toml`
 - Tables matching `src/types/domain.ts` (snake_case columns):
   `members (id, name, email unique, user_id → auth.users unique null, created_at)`,
