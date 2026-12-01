@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { errorResponse, parseBody, parseId } from "@/features/lookups/server/http";
 import { deleteTask, getTask, updateTask } from "@/features/tasks/server/repository";
+import { requireEditor } from "@/lib/auth/require-editor";
 import { requireUser } from "@/lib/auth/require-user";
 import { taskInputSchema } from "@/types/domain";
 
@@ -17,7 +18,7 @@ export async function GET(_request: Request, { params }: Context) {
 }
 
 export async function PUT(request: Request, { params }: Context) {
-  const auth = await requireUser();
+  const auth = await requireEditor();
   if (auth instanceof NextResponse) return auth;
   try {
     const id = parseId((await params).id);
@@ -29,7 +30,7 @@ export async function PUT(request: Request, { params }: Context) {
 }
 
 export async function DELETE(_request: Request, { params }: Context) {
-  const auth = await requireUser();
+  const auth = await requireEditor();
   if (auth instanceof NextResponse) return auth;
   try {
     await deleteTask(auth.supabase, parseId((await params).id));

@@ -5,6 +5,7 @@ import { consumeInsightQuota, getMemberRef, listMemberTasks } from "@/features/i
 import { generateInsights, RateLimitedError } from "@/features/insights/server/service";
 import { errorResponse, parseBody } from "@/features/lookups/server/http";
 import { apiError } from "@/lib/api-error";
+import { isEditor } from "@/lib/auth/require-editor";
 import { requireUser } from "@/lib/auth/require-user";
 import { toISODate } from "@/lib/dates";
 
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     const tasks = await listMemberTasks(db, member.id);
     const result = await generateInsights(
       { member, tasks, today: toISODate(new Date()) },
-      { config: readInsightsConfig(), consumeQuota: (limit) => consumeInsightQuota(db, limit) },
+      { config: readInsightsConfig(), canUseLlm: await isEditor(db), consumeQuota: (limit) => consumeInsightQuota(db, limit) },
     );
     return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {

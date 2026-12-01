@@ -1,6 +1,7 @@
 "use client";
 
 import type { UseQueryResult } from "@tanstack/react-query";
+import { useCanEdit } from "@/features/my-tasks/hooks/use-me";
 import { AlertTriangle, Pencil, Plus, Trash2, type LucideIcon } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ interface LookupSectionProps<T> {
 export function LookupSection<T>({ noun, plural, icon, emptyDescription, query, onAdd, children }: LookupSectionProps<T>) {
   const { data, isPending, isError, error, refetch, isFetching } = query;
   const count = data?.length ?? 0;
+  const canEdit = useCanEdit();
 
   return (
     <div className="space-y-4">
@@ -31,10 +33,12 @@ export function LookupSection<T>({ noun, plural, icon, emptyDescription, query, 
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {data ? `${count} ${count === 1 ? noun : plural}` : " "}
         </p>
-        <Button onClick={onAdd} disabled={isPending || isError}>
-          <Plus aria-hidden className="size-4" />
-          Add {noun}
-        </Button>
+        {canEdit && (
+          <Button onClick={onAdd} disabled={isPending || isError}>
+            <Plus aria-hidden className="size-4" />
+            Add {noun}
+          </Button>
+        )}
       </div>
 
       {isPending ? (
@@ -60,10 +64,12 @@ export function LookupSection<T>({ noun, plural, icon, emptyDescription, query, 
           title={`No ${plural} yet`}
           description={emptyDescription}
           action={
-            <Button onClick={onAdd}>
-              <Plus aria-hidden className="size-4" />
-              Add {noun}
-            </Button>
+            canEdit ? (
+              <Button onClick={onAdd}>
+                <Plus aria-hidden className="size-4" />
+                Add {noun}
+              </Button>
+            ) : undefined
           }
         />
       ) : (
@@ -75,6 +81,8 @@ export function LookupSection<T>({ noun, plural, icon, emptyDescription, query, 
 
 /** Edit and delete icon buttons for a table row. */
 export function RowActions({ label, onEdit, onDelete }: { label: string; onEdit: () => void; onDelete: () => void }) {
+  const canEdit = useCanEdit();
+  if (!canEdit) return null;
   return (
     <div className="flex justify-end gap-1">
       <Button variant="ghost" size="icon-sm" aria-label={`Edit ${label}`} onClick={onEdit}>
