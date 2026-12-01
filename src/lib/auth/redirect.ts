@@ -51,3 +51,10 @@ export function isSameOriginRequest(origin: string | null, host: string | null):
     return false;
   }
 }
+
+/** Pages anyone can open without signing in (e.g. the privacy policy). */
+export const PUBLIC_PATHS = ["/privacy"] as const;
+
+export function isPublicPath(pathname: string): boolean {
+  return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}

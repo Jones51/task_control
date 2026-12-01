@@ -66,3 +66,12 @@ describe("isSameOriginRequest", () => {
     expect(isSameOriginRequest("http://localhost:3000", null)).toBe(false);
   });
 });
+
+describe("isPublicPath", () => {
+  it("allows the privacy page without a session", async () => {
+    const { isPublicPath } = await import("./redirect");
+    expect(isPublicPath("/privacy")).toBe(true);
+    expect(isPublicPath("/privacy-not")).toBe(false);
+    expect(isPublicPath("/tasks")).toBe(false);
+  });
+});

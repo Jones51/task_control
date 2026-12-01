@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { publicEnv } from "@/lib/env";
-import { isAuthPath, safeNextPath } from "@/lib/auth/redirect";
+import { isAuthPath, isPublicPath, safeNextPath } from "@/lib/auth/redirect";
 
 /**
  * Refreshes the Supabase session for a request and applies route protection.
@@ -53,7 +53,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     return response;
   }
 
-  if (!signedIn && !isAuthPath(pathname)) {
+  if (!signedIn && !isAuthPath(pathname) && !isPublicPath(pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.search = "";

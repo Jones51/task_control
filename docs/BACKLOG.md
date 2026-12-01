@@ -37,7 +37,7 @@ Next 16 (`proxy.ts`), React 19.3, Supabase SSR clients, Zod domain contract (`sr
 date helpers with tests, ESLint flat config, Vitest, `AGENTS.md`, `.env.example`. Legacy pages and
 the AWS SES integration removed.
 
-## ⬜ T0.5 — Infrastructure · owner + orchestrator
+## ✅ T0.5 — Infrastructure · owner + orchestrator
 New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI linked to the repo.
 
 ## ✅ T1 — Database schema and RLS · Opus medium
@@ -131,7 +131,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
   `generate_insights`. Write tools are out of scope for v1.
 - Docs: how to connect Claude Code / Claude Desktop.
 
-## ⬜ T11 — Tests · Sonnet medium
+## ⏸ T11 — Tests (deferred) · Sonnet medium
 **Owns:** `tests/**`, `playwright.config.ts`
 - Unit coverage for filters/sort, CSV export, insight rules and parsing.
 - Playwright smoke test of the main flows against a seeded local Supabase.
@@ -144,7 +144,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - RLS policies, auth flow, API input validation, XSS in previews, prompt injection paths, secrets,
   MCP token handling, and a scan for any real names or company data. Output: findings report.
 
-## ⬜ T14 — README and case study · orchestrator (Haiku for polish)
+## ✅ T14 — README and case study · orchestrator (Haiku for polish)
 **Owns:** `README.md`, `docs/**`
 - Product overview, screenshots, architecture diagram, setup guide, and the agentic development case
   study built from `agentic-log.md`. Includes a short `/privacy` page needed by the Google consent screen.

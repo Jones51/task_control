@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { loginErrorMessage } from "@/lib/auth/login-errors";
 import { safeNextPath } from "@/lib/auth/redirect";
+import Link from "next/link";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 
 export const metadata: Metadata = { title: "Sign in · Task Control" };
@@ -30,6 +31,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         )}
 
         <GoogleSignInButton next={next} />
+        <p className="mt-6 text-xs text-muted-foreground">
+          Portfolio demo with fictitious data ·{" "}
+          <Link href="/privacy" className="underline underline-offset-4">
+            Privacy
+          </Link>
+        </p>
       </div>
     </div>
   );
