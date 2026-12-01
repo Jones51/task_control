@@ -123,7 +123,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Template built as a React component rendered to static HTML; all user text escaped.
 - No email is sent. `NotificationChannel` interface documented so a provider can be added later.
 
-## ⬜ T15 — MCP server · Opus medium
+## ✅ T15 — MCP server · Opus medium
 **Owns:** `src/app/api/mcp/**`, `src/features/mcp/**`, personal access tokens UI in settings · **Needs:** T5, T9
 - `/api/mcp` with `mcp-handler` + `withMcpAuth`. Auth via personal access tokens created in Settings
   (stored hashed, revocable); queries run as that user so RLS applies.

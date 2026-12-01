@@ -17,6 +17,8 @@ study in the README: it shows which model did what, at what effort, and how much
 | T9 | Opus 5.5 · medium | 9.5 min | 189k | 0 | yes | Rules engine + Gemini + Claude Haiku providers with fallback, prompt-injection delimiting, append-only quota table (guard trigger stops users resetting their own counter). Verified migration and rules on a local stack |
 | T10 | Sonnet 5.5 · medium | 3.9 min | 83k | 0 | yes | Insights panel in My Tasks; email digest preview rendered with React (auto-escaped) inside a fully sandboxed iframe; XSS test with a malicious task title |
 | T12 | Haiku 5.5 · low | 1.2 min | 56k | 0 | yes* | Two jobs: app checks and database (Supabase in the runner + pgTAP). *Validated as YAML only; first real run happens on GitHub |
+| T15 | Opus 5.5 · medium | 14.7 min | 220k | 0 | yes | Personal access tokens (hash only, column grants, one-way revoke) + `/api/mcp` with 6 read-only tools; auth via security-definer functions that hash the raw token in Postgres, so no service-role key. Verified live with curl and 24 ad-hoc pgTAP checks. Caught a seed/test collision in T1's suite |
+| T15 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Made `rls.test.sql` seed-independent (it would have failed the CI database job); 31/31 pass with and without seed |
 | Wave 3 housekeeping | Opus 5.5 · high (orchestrator) | — | — | — | yes | Fixed a critical cross-spawn advisory pulled in by the shadcn CLI and moved shadcn to devDependencies |
 | Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
@@ -29,3 +31,4 @@ study in the README: it shows which model did what, at what effort, and how much
 - **Parallel contract-first work.** T5 (API) and T6 (UI) ran at the same time against an orchestrator-written contract and merged without changes on either side.
 - **Agents skip what they can't easily run.** Neither T5 nor T6 exercised a real database or browser; the orchestrator closed that gap with an integration smoke test. Lesson: put "how to verify end-to-end" into the spec, not just the DoD commands.
 - **Tooling drift.** The newest Supabase CLI tried to pull a Docker image matching the remote project's API version, which doesn't exist; the local stack only started after bypassing the linked-project cache.
+- **Cross-checking between agents pays off.** T15, while testing its own migration, found that T1's SQL test only passed on an empty database — something T1, T2 and the T12 CI author each missed in isolation.

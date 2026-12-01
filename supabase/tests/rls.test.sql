@@ -109,7 +109,7 @@ select is(
 -- ── Task fixtures ───────────────────────────────────────────────────────────
 
 insert into public.projects (id, name) values
-  ('00000000-0000-0000-0000-0000000000b1', 'Mobile App');
+  ('00000000-0000-0000-0000-0000000000b1', 'pgTAP Fixture Project');
 insert into public.tasks (id, title, project_id, status_id, priority) values
   ('00000000-0000-0000-0000-0000000000c1', 'Draft release notes',
    '00000000-0000-0000-0000-0000000000b1',
@@ -150,7 +150,7 @@ set local role authenticated;
 set local request.jwt.claims to
   '{"sub": "11111111-0000-0000-0000-000000000002", "role": "authenticated"}';
 
-select is((select count(*)::int from public.tasks), 1, 'authenticated users can read tasks');
+select is((select count(*)::int from public.tasks where id = '00000000-0000-0000-0000-0000000000c1'), 1, 'authenticated users can read tasks');
 select is((select count(*)::int from public.statuses), 4, 'authenticated users can read statuses');
 
 insert into public.tasks (id, title) values ('00000000-0000-0000-0000-0000000000c2', 'Plan onboarding survey');
