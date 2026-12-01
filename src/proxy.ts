@@ -1,12 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { updateSession } from "@/lib/auth/proxy-session";
 
 /**
  * Runs before every matched request.
  *
- * - Maintenance mode: set MAINTENANCE_MODE=true to serve a 503 page.
- * - Session refresh and route protection are added in T3 (auth).
+ * 1. Maintenance mode: set MAINTENANCE_MODE=true to serve a 503 page.
+ * 2. Session refresh and route protection (see `updateSession`).
+ *
+ * The proxy is a convenience gate, not the security boundary: route handlers
+ * call `requireUser()` and RLS protects the data.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   if (process.env.MAINTENANCE_MODE === "true") {
     return new NextResponse(MAINTENANCE_HTML, {
       status: 503,
@@ -14,11 +18,11 @@ export function proxy(request: NextRequest) {
     });
   }
 
-  return NextResponse.next({ request });
+  return updateSession(request);
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };
 
 const MAINTENANCE_HTML = `<!DOCTYPE html>
