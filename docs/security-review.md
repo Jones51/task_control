@@ -79,3 +79,13 @@ demo.
 4. Add a global LLM cap and a provider spend limit (F-04), or keep the demo on Gemini free or `rules`.
 5. Add security headers and a CSP (F-05), and CSV formula escaping (F-06).
 6. Later: PAT expiry (F-07), Origin or Content-Type enforcement on `/api/*` (F-09), MCP rate limiting (F-10).
+
+## Remediation status (2026-12-01)
+
+| ID | Status | How |
+|---|---|---|
+| F-01 | Fixed | Read-only workspace: writes require `is_editor()` (`workspace_editors`, managed by the owner in SQL, not committed). Visitors are no longer stored as members, so their names and emails are never exposed. |
+| F-02 | Fixed (config) | Email/password provider disabled in the hosted project. |
+| F-03 | Fixed | Non-editors cannot write any workspace table, including `members`. |
+| F-04 | Fixed | LLM providers only for editors; viewers always get the free rules provider. |
+| Low findings | Open | Tracked for a later iteration (security headers/CSP, CSV formula escaping, token expiry, `created_by` forgery, origin checks, MCP function rate limiting). |
