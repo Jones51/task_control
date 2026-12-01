@@ -1,177 +1,160 @@
-# 📋 Gerenciador de Tarefas
+# Task Control
 
-Sistema completo para controle de tarefas pessoal, com gerenciamento de usuários, autenticação via Google, notificações por email e deploy na Vercel.
+Team task tracking with AI-generated insights and an MCP server, so you can ask Claude about your
+team's work. Built with **Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Supabase** — and built
+by a **team of AI agents** coordinated by an orchestrator (see [the case study](#how-it-was-built-an-agentic-case-study)).
 
-## 🚀 Demo
+**Live demo:** [task-control-rust.vercel.app](https://task-control-rust.vercel.app) — sign in with Google.
+The demo is **read-only** for visitors and uses fictitious data from an invented company, *Lumen Works*.
 
-[https://task-control-rust.vercel.app](https://task-control-rust.vercel.app)
+## Features
 
-## Tecnologias
+- **Tasks** — table with search, filters (status, assignee, project, flag, deadline range), sorting,
+  deadline badges (overdue / today / tomorrow / soon), create/edit/delete with optimistic updates and
+  rollback, multiple assignees, and CSV export.
+- **My Tasks** — the signed-in member's work grouped into Overdue, Due in the next 7 days, Other open
+  and Completed, with one-click "Mark done".
+- **AI insights** — 3–5 actionable insights per member. A deterministic **rules engine** is the default
+  and the fallback; **Gemini** (free tier) or **Claude Haiku** can be switched on. Task text is treated
+  as untrusted input, model output is schema-validated, and LLM use has a per-user daily quota.
+- **Notification preview** — per-member email digest (insights + open tasks), rendered with React
+  (auto-escaped) inside a sandboxed iframe. Preview only: no email is sent; channels are pluggable.
+- **MCP server** — `/api/mcp` exposes read-only tools (`list_tasks`, `my_overdue_tasks`,
+  `team_workload`, `generate_insights`, …) to Claude Code or Claude Desktop, authenticated with
+  personal access tokens. See [docs/mcp.md](docs/mcp.md).
+- **Settings** — members, projects, statuses (with categories) and API tokens.
+- **Security** — Google OAuth with server-side session refresh, Row Level Security on every table,
+  editor-only writes, no service-role key in app code. See [docs/security-review.md](docs/security-review.md).
 
-- **Next.js 15** (App Router)
-- **React 19**
-- **TypeScript**
-- **Tailwind CSS 4**
-- **Supabase** (PostgreSQL + Auth)
-- **Amazon SES** (Envio de emails)
-- **Vercel** (Deploy)
+## Architecture
 
-## Pré-requisitos
-
-- [Node.js](https://nodejs.org/) 18+ instalado
-- Uma conta no [Supabase](https://supabase.com/) com o projeto configurado
-
-## Configuração do Banco de Dados
-
-Execute os seguintes SQLs no Supabase SQL Editor:
-
-```sql
-create table public.usuarios (
-  id uuid not null default gen_random_uuid(),
-  nome text not null,
-  email text not null,
-  criado_em timestamp with time zone null default now(),
-  constraint usuarios_pkey primary key (id),
-  constraint usuarios_email_key unique (email)
-);
-
-create table public.tarefas (
-  id uuid not null default gen_random_uuid(),
-  nome_da_tarefa text not null,
-  prioridade text null,
-  status text default 'Pendente' check (status in ('Pendente', 'Completa')),
-  deadline date null,
-  detalhes text null,
-  cor_flag text null,
-  responsavel_id uuid null,
-  criado_em timestamp with time zone null default now(),
-  constraint tarefas_pkey primary key (id),
-  constraint tarefas_responsavel_id_fkey foreign key (responsavel_id) references usuarios (id) on delete set null,
-  constraint tarefas_prioridade_check check (
-    prioridade = any (array['Baixa'::text, 'Média'::text, 'Alta'::text])
-  )
-);
+```mermaid
+flowchart LR
+  B[Browser] -->|Google OAuth| SA[Supabase Auth]
+  B --> P[proxy.ts<br/>session refresh]
+  P --> UI[App Router pages<br/>React Query + Zustand]
+  UI --> API[Route handlers<br/>Zod validation · requireUser / requireEditor]
+  C[Claude Code / Desktop] -->|Bearer PAT| MCP["/api/mcp<br/>read-only tools"]
+  API --> DB[(Postgres<br/>RLS · triggers · RPC)]
+  MCP -->|security-definer fns<br/>token hashed in DB| DB
+  API --> INS[Insights service]
+  INS --> R[Rules engine]
+  INS -.optional.-> G[Gemini]
+  INS -.optional.-> H[Claude Haiku]
 ```
-
-### Trigger de Autenticação (opcional)
-
-Cria automaticamente um registro na tabela `usuarios` quando um novo usuário faz login via Google:
-
-```sql
-create or replace function public.handle_new_user()
-returns trigger as $$
-begin
-  if new.email not like '%@gmail.com' then
-    raise exception 'Acesso restrito ao domínio @gmail.com';
-  end if;
-
-  insert into public.usuarios (id, nome, email)
-  values (new.id, new.raw_user_meta_data->>'full_name', new.email)
-  on conflict (id) do nothing;
-
-  return new;
-end;
-$$ language plpgsql security definer;
-
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute procedure public.handle_new_user();
-```
-
-## Instalação
-
-1. Clone o repositório e entre na pasta do projeto
-
-2. Copie o arquivo de variáveis de ambiente:
-   ```bash
-   cp .env.local.example .env.local
-   ```
-
-3. Edite o `.env.local` com suas credenciais:
-   ```
-   # Supabase
-   NEXT_PUBLIC_SUPABASE_URL=https://SEU_PROJETO.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=sua_anon_key_aqui
-
-   # Amazon SES (para envio de emails)
-   AWS_SES_REGION=us-east-1
-   AWS_SES_ACCESS_KEY_ID=sua_access_key_aqui
-   AWS_SES_SECRET_ACCESS_KEY=sua_secret_key_aqui
-   AWS_SES_FROM_EMAIL=seu-email-verificado@gmail.com
-   ```
-
-4. Instale as dependências:
-   ```bash
-   npm install
-   ```
-
-5. Rode o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-6. Acesse [http://localhost:3000](http://localhost:3000)
-
-## Estrutura do Projeto
 
 ```
 src/
-├── app/
-│   ├── layout.tsx              # Layout principal
-│   ├── page.tsx                # Página inicial
-│   ├── globals.css             # Estilos globais
-│   ├── login/page.tsx          # Login com Google OAuth
-│   ├── auth/callback/page.tsx  # Callback do OAuth
-│   ├── tarefas/
-│   │   ├── page.tsx            # Listagem de tarefas
-│   │   ├── nova/page.tsx       # Criar nova tarefa
-│   │   └── [id]/editar/page.tsx # Editar tarefa
-│   ├── usuarios/
-│   │   ├── page.tsx            # Listagem de usuários
-│   │   ├── novo/page.tsx       # Criar novo usuário
-│   │   └── [id]/editar/page.tsx # Editar usuário
-│   ├── notificacoes/page.tsx   # Envio de notificações por email
-│   └── api/
-│       └── notificacoes/route.ts  # API de envio via Amazon SES
-├── components/
-│   ├── AuthProvider.tsx     # Contexto de autenticação
-│   └── NavBar.tsx           # Barra de navegação
-├── lib/
-│   └── supabase.ts          # Cliente Supabase
-└── types/
-    └── index.ts             # Tipos TypeScript
+  app/               routes only (pages, layouts, route handlers)
+  features/<name>/   components, hooks, server (repositories/services), lib, tests
+  components/ui/     shadcn/ui primitives (Base UI)
+  lib/               supabase clients, auth helpers, env, dates
+  types/domain.ts    Zod domain contract shared by every feature
+supabase/
+  migrations/        schema, RLS, triggers, RPCs (8 migrations)
+  tests/             pgTAP tests (RLS, triggers, constraints)
+  seed.sql           Lumen Works demo data
 ```
 
-## Funcionalidades
+## Getting started
 
-### Tarefas
-- ✅ CRUD completo de **Tarefas** (criar, listar, editar, excluir)
-- ⚡ Prioridades (Baixa, Média, Alta)
-- 📌 Status (Pendente, Completa)
-- 🎨 Flags coloridas para tarefas
-- 📅 Deadline com data
-- 👤 Atribuição de responsável por tarefa
+Requirements: Node 22+, Docker (for the local Supabase stack).
 
-### Usuários
-- 👥 CRUD completo de **Usuários** (criar, listar, editar, excluir)
+```bash
+npm install
+cp .env.example .env.local          # see the comments inside
+npx supabase start                  # local Postgres, Auth, API
+npx supabase db reset               # migrations + seed
+npm run dev                         # http://localhost:3000
+```
 
-### Autenticação
-- 🔐 Login com **Google OAuth** via Supabase Auth
-- 🛡️ Rotas protegidas — redireciona para login se não autenticado
-- 👤 Foto e nome do Google exibidos na navbar
+To use a hosted Supabase project instead: create the project, enable the Google provider, put its URL
+and publishable key in `.env.local`, then `npx supabase link` and `npx supabase db push --remote --include-seed`.
 
-### Notificações
-- 🔔 Página de notificações com tarefas pendentes agrupadas por responsável
-- 📧 Envio de email via **Amazon SES** com lista de tarefas pendentes
-- 📨 Envio individual ou para todos os responsáveis de uma vez
+**Editors.** Everyone who signs in can read; only editors can write. Add yourself once in the SQL editor:
 
-## Deploy
+```sql
+insert into public.workspace_editors (email) values ('you@example.com');
+```
 
-O projeto está configurado para deploy na **Vercel**:
+**AI insights.** `INSIGHTS_PROVIDER=rules` needs no key. For Gemini, create a free key in
+[Google AI Studio](https://aistudio.google.com) and set `INSIGHTS_PROVIDER=gemini` and `GEMINI_API_KEY`.
 
-1. Faça push do código para o GitHub
-2. Importe o repositório na [Vercel](https://vercel.com)
-3. Configure as variáveis de ambiente no painel do projeto
-4. A Vercel detecta automaticamente o Next.js e faz o deploy
+### Quality checks
 
-> Cada push na branch `main` dispara um deploy automático.
+```bash
+npm run typecheck && npm run lint && npm test && npm run build   # 215+ unit tests
+npx supabase test db                                              # 36 pgTAP tests
+```
+
+CI (GitHub Actions) runs both suites on every pull request.
+
+## How it was built: an agentic case study
+
+This project started from a smaller practice version (a simple CRUD with Google login). It was rebuilt
+into the current product by **one orchestrator agent and 14 worker agents**, each working in its own
+git worktree and branch, from specs in [`docs/BACKLOG.md`](docs/BACKLOG.md). Every task's model, time,
+tokens and rework is recorded in [`docs/agentic-log.md`](docs/agentic-log.md).
+
+### Process
+
+1. **Foundation first (orchestrator).** Framework upgrade, folder conventions, and a single Zod
+   **domain contract** (`src/types/domain.ts`) that every agent builds against. `AGENTS.md` sets the
+   rules: work only in your paths, fictitious data only, definition of done = typecheck + lint + tests + build.
+2. **Waves of parallel workers.** Tasks were grouped by dependency into waves (DB + auth + UI shell →
+   seed + API + tasks UI → my tasks + settings + insights → notifications + MCP + CI → security).
+   Each task **owns specific paths**, so parallel branches merged without conflicts.
+3. **Contract-first parallelism.** The tasks API and the tasks UI were built at the same time by
+   different agents against the contract; neither saw the other's code, and they merged unchanged.
+4. **Orchestrator review on every merge.** Diff review, scope check (did the agent stay in its paths?),
+   a name scan for any non-fictitious data, the full check suite, and integration fixes.
+5. **Independent security review**, then fixes, decided by the human owner (read-only demo).
+
+### Model assignment
+
+The rule was **cost of a mistake**, not size of the task:
+
+| Model | Used for | Why | Tasks |
+|---|---|---|---|
+| Claude Opus 5.5 · high | Orchestrator: specs, contract, reviews, merges | Its mistakes propagate to every worker | T0, integrations |
+| Claude Opus 5.5 · medium | Data model + RLS, auth, LLM integration, MCP, security review | Errors here are silent: code compiles but leaks data | T1, T3, T9, T13, T15 |
+| Claude Sonnet 5.5 · medium | Feature UI and API with a clear contract | Mainstream code, verified by build/tests/review | T4, T5, T6, T7, T10, read-only mode |
+| Claude Haiku 5.5 · low/medium | Work that follows an existing pattern or is checked mechanically | Seed checked by SQL counts, CI by parsing, settings CRUD copies T5/T6 | T2, T8, T12 |
+
+### Results
+
+| | Opus workers | Sonnet workers | Haiku workers | Total |
+|---|---|---|---|---|
+| Tasks | 5 | 6 | 3 | 14 |
+| Agent wall time | 43 min | 22 min | 7 min | **72 min** |
+| Tokens | 701k | 483k | 233k | **1.42M** |
+
+- **Every worker task passed its definition of done on the first try**, with zero review rounds sent back.
+- Haiku delivered the seed (53 tasks in exact deadline buckets) in under 3 minutes — the cheapest model
+  where the output can be verified mechanically.
+- Security went **beyond the specs** where Opus owned the work: only confirmed emails link to members,
+  task links restricted to http(s), an append-only quota counter, and token hashing inside Postgres so
+  the MCP endpoint needs no service-role key.
+
+### What I learned
+
+- **Agents skip what they can't easily run.** The API and UI agents never hit a real database or
+  browser; the orchestrator closed the gap with an integration smoke test. Specs should say *how to
+  verify end to end*, not only which commands must pass.
+- **Cross-checking catches what isolation misses.** The MCP agent discovered that the database test
+  suite only passed on an empty database — missed by the three agents that wrote the schema, the seed
+  and the CI.
+- **Path ownership beats merge-conflict resolution.** Deciding up front who owns `layout.tsx` avoided
+  conflicts entirely.
+- **Budget is a constraint to design for.** Two expensive agents in parallel hit the plan's usage limit;
+  afterwards agents ran one at a time at default effort, with checkpoints.
+- **Clean room by instruction, verified by review.** Agents were told to work only in their worktree;
+  each merge was checked with a diff review and a name scan.
+
+## Roadmap
+
+- End-to-end tests with Playwright (T11).
+- Remaining low-severity items from the security review (CSP headers, CSV formula escaping, token expiry).
+- Email/Slack/Teams delivery through the `NotificationChannel` interface.
+- Write tools for the MCP server, with confirmation.
+
