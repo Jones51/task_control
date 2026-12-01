@@ -2,6 +2,7 @@
 
 import { PageHeader } from "@/components/PageHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ApiTokensTab } from "@/features/tokens/components/ApiTokensTab";
 import { MembersTab } from "./MembersTab";
 import { ProjectsTab } from "./ProjectsTab";
 import { StatusesTab } from "./StatusesTab";
@@ -16,6 +17,7 @@ export function SettingsView() {
           <TabsTrigger value="members">Members</TabsTrigger>
           <TabsTrigger value="projects">Projects</TabsTrigger>
           <TabsTrigger value="statuses">Statuses</TabsTrigger>
+          <TabsTrigger value="api-tokens">API tokens</TabsTrigger>
         </TabsList>
         <TabsContent value="members">
           <MembersTab />
@@ -25,6 +27,9 @@ export function SettingsView() {
         </TabsContent>
         <TabsContent value="statuses">
           <StatusesTab />
+        </TabsContent>
+        <TabsContent value="api-tokens">
+          <ApiTokensTab />
         </TabsContent>
       </Tabs>
     </div>
