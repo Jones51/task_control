@@ -14,6 +14,8 @@ study in the README: it shows which model did what, at what effort, and how much
 | T6 | Sonnet 5.5 · medium | 4.0 min | 91k | 0 | yes | Built against the T5 contract in parallel, never saw T5 code; optimistic updates with rollback, CSV with BOM. Not run in a browser by the agent |
 | T8 | Haiku 5.5 · medium | 2.5 min | 97k | 0 | yes | Settings CRUD (members, projects, statuses) mirroring T5/T6 patterns; stayed inside its paths and reused shared modules without editing them |
 | T7 | Sonnet 5.5 · medium | 3.2 min | 82k | 0 | yes | `/api/me`, grouped personal view with Mark done; reused TaskDetailDialog/TaskFormDialog instead of rebuilding |
+| T9 | Opus 5.5 · medium | 9.5 min | 189k | 0 | yes | Rules engine + Gemini + Claude Haiku providers with fallback, prompt-injection delimiting, append-only quota table (guard trigger stops users resetting their own counter). Verified migration and rules on a local stack |
+| Wave 3 housekeeping | Opus 5.5 · high (orchestrator) | — | — | — | yes | Fixed a critical cross-spawn advisory pulled in by the shadcn CLI and moved shadcn to devDependencies |
 | Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
 | T3+T4 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Removed client AuthProvider; shell gets the user from the server; sign-out via form POST |

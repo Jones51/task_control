@@ -107,7 +107,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Tabs for Members, Projects, Statuses with list, create, edit, delete (follow T6 patterns).
 - Status form includes category; deleting a lookup in use shows a clear error.
 
-## ⬜ T9 — AI insights · Opus medium
+## ✅ T9 — AI insights · Opus medium
 **Owns:** `src/features/insights/**`, `src/app/api/insights/**` · **Needs:** T5
 - `InsightProvider` interface: `generate(member, tasks) → InsightsResult`.
 - `rules` provider (no LLM): overdue (with days), concentration (>50% of open tasks in one project),
