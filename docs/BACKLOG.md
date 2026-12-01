@@ -117,7 +117,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Task text is untrusted input: delimit it in the prompt and never let it change the output format.
 - Rate limit: N generations per user per day (table + check). Unit tests for the rules provider.
 
-## ⬜ T10 — Notification preview · Sonnet medium
+## ✅ T10 — Notification preview · Sonnet medium
 **Owns:** `src/features/notifications/**`, `src/app/(app)/notifications/**` · **Needs:** T9
 - Pick members → render each member's digest (insights + open tasks) as an email preview in the app.
 - Template built as a React component rendered to static HTML; all user text escaped.

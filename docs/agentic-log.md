@@ -15,6 +15,7 @@ study in the README: it shows which model did what, at what effort, and how much
 | T8 | Haiku 5.5 · medium | 2.5 min | 97k | 0 | yes | Settings CRUD (members, projects, statuses) mirroring T5/T6 patterns; stayed inside its paths and reused shared modules without editing them |
 | T7 | Sonnet 5.5 · medium | 3.2 min | 82k | 0 | yes | `/api/me`, grouped personal view with Mark done; reused TaskDetailDialog/TaskFormDialog instead of rebuilding |
 | T9 | Opus 5.5 · medium | 9.5 min | 189k | 0 | yes | Rules engine + Gemini + Claude Haiku providers with fallback, prompt-injection delimiting, append-only quota table (guard trigger stops users resetting their own counter). Verified migration and rules on a local stack |
+| T10 | Sonnet 5.5 · medium | 3.9 min | 83k | 0 | yes | Insights panel in My Tasks; email digest preview rendered with React (auto-escaped) inside a fully sandboxed iframe; XSS test with a malicious task title |
 | Wave 3 housekeeping | Opus 5.5 · high (orchestrator) | — | — | — | yes | Fixed a critical cross-spawn advisory pulled in by the shadcn CLI and moved shadcn to devDependencies |
 | Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
