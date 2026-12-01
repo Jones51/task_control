@@ -78,7 +78,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Sidebar layout: All Tasks, My Tasks, Notifications, Settings; user menu with sign out.
 - Light/dark theme with a toggle; tokens in `globals.css`. Responsive down to 360px.
 
-## ⬜ T5 — Tasks API · Sonnet medium
+## ✅ T5 — Tasks API · Sonnet medium
 **Owns:** `src/app/api/tasks/**`, `src/features/tasks/server/**` · **Needs:** T1, T3
 - `GET /api/tasks` (all tasks with project, status, assignees), `POST /api/tasks`,
   `PUT /api/tasks/:id`, `DELETE /api/tasks/:id`; same for lookups under `/api/members`,
@@ -88,7 +88,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
   delete+insert inside a Postgres function).
 - Tests for the row ↔ domain mapping.
 
-## ⬜ T6 — Tasks UI · Sonnet medium
+## ✅ T6 — Tasks UI · Sonnet medium
 **Owns:** `src/features/tasks/components/**`, `src/features/tasks/hooks/**`, `src/app/(app)/tasks/**` · **Needs:** T4, T5 contract
 - Table: title, project, assignees, deadline (with `deadlineBadge`), status, priority, flag.
 - Search (title, project, assignee) and filters (status, assignee, project, flag, deadline range);

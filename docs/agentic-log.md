@@ -10,6 +10,9 @@ study in the README: it shows which model did what, at what effort, and how much
 | T3 | Opus 5.5 · medium | 6.7 min | 99k | 0 | yes | Session refresh in proxy (`getClaims`), server OAuth callback, open-redirect guard, Origin-checked sign-out, 38 tests |
 | T1 | Opus 5.5 · medium | 9.3 min | 84k | 0 | yes | 5 migrations, 31 pgTAP tests. Went beyond spec on security: only confirmed emails link to members, anonymous sign-ins blocked, `link` limited to http(s) |
 | T2 | Haiku 5.5 · low | 2.9 min | 80k | 0 | yes | 53 tasks in the exact buckets asked for (10 overdue / 10 this week / 15 later / 8 undated / 10 done), verified with SQL counts. Cheapest model, mechanically checkable output |
+| T5 | Sonnet 5.5 · medium | 3.5 min | 74k | 0 | yes | Shared handler factories for lookups, compensating delete when the assignee RPC fails. Not run against a DB by the agent |
+| T6 | Sonnet 5.5 · medium | 4.0 min | 91k | 0 | yes | Built against the T5 contract in parallel, never saw T5 code; optimistic updates with rollback, CSV with BOM. Not run in a browser by the agent |
+| Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
 | T3+T4 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Removed client AuthProvider; shell gets the user from the server; sign-out via form POST |
 
@@ -17,3 +20,6 @@ study in the README: it shows which model did what, at what effort, and how much
 
 - **Clean room is instruction-based.** Workers run from a session that can read the original project; isolation relies on the prompt ("work only in your worktree"). Each merge is checked with a diff review and a name scan.
 - **Ownership by path worked.** T3 and T4 both touched auth UI; assigning `layout.tsx` to T4 and leaving the AuthProvider removal to the orchestrator avoided merge conflicts entirely.
+- **Parallel contract-first work.** T5 (API) and T6 (UI) ran at the same time against an orchestrator-written contract and merged without changes on either side.
+- **Agents skip what they can't easily run.** Neither T5 nor T6 exercised a real database or browser; the orchestrator closed that gap with an integration smoke test. Lesson: put "how to verify end-to-end" into the spec, not just the DoD commands.
+- **Tooling drift.** The newest Supabase CLI tried to pull a Docker image matching the remote project's API version, which doesn't exist; the local stack only started after bypassing the linked-project cache.
