@@ -97,7 +97,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Optimistic create/update/delete through TanStack Query with rollback and a toast on failure.
 - Export the filtered list to CSV (proper escaping).
 
-## ⬜ T7 — My Tasks · Sonnet medium
+## ✅ T7 — My Tasks · Sonnet medium
 **Owns:** `src/features/my-tasks/**`, `src/app/(app)/my-tasks/**` · **Needs:** T6
 - Tasks assigned to the signed-in member, grouped: Overdue, Due in the next 7 days, Other open, Completed.
 - Counters per group and a filter (all / due / completed). Insights panel slot for T9.
