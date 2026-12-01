@@ -102,7 +102,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Tasks assigned to the signed-in member, grouped: Overdue, Due in the next 7 days, Other open, Completed.
 - Counters per group and a filter (all / due / completed). Insights panel slot for T9.
 
-## ⬜ T8 — Settings · Haiku medium
+## ✅ T8 — Settings · Haiku medium
 **Owns:** `src/features/settings/**`, `src/app/(app)/settings/**` · **Needs:** T5, T6
 - Tabs for Members, Projects, Statuses with list, create, edit, delete (follow T6 patterns).
 - Status form includes category; deleting a lookup in use shows a clear error.

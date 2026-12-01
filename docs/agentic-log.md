@@ -12,6 +12,7 @@ study in the README: it shows which model did what, at what effort, and how much
 | T2 | Haiku 5.5 · low | 2.9 min | 80k | 0 | yes | 53 tasks in the exact buckets asked for (10 overdue / 10 this week / 15 later / 8 undated / 10 done), verified with SQL counts. Cheapest model, mechanically checkable output |
 | T5 | Sonnet 5.5 · medium | 3.5 min | 74k | 0 | yes | Shared handler factories for lookups, compensating delete when the assignee RPC fails. Not run against a DB by the agent |
 | T6 | Sonnet 5.5 · medium | 4.0 min | 91k | 0 | yes | Built against the T5 contract in parallel, never saw T5 code; optimistic updates with rollback, CSV with BOM. Not run in a browser by the agent |
+| T8 | Haiku 5.5 · medium | 2.5 min | 97k | 0 | yes | Settings CRUD (members, projects, statuses) mirroring T5/T6 patterns; stayed inside its paths and reused shared modules without editing them |
 | Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
 | T3+T4 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Removed client AuthProvider; shell gets the user from the server; sign-out via form POST |
