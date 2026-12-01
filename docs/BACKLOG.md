@@ -136,7 +136,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Unit coverage for filters/sort, CSV export, insight rules and parsing.
 - Playwright smoke test of the main flows against a seeded local Supabase.
 
-## ⬜ T12 — CI · Haiku low
+## ✅ T12 — CI · Haiku low
 **Owns:** `.github/workflows/**`
 - On PR: install, typecheck, lint, unit tests, build. Cache npm.
 
