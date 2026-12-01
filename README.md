@@ -7,6 +7,18 @@ by a **team of AI agents** coordinated by an orchestrator (see [the case study](
 **Live demo:** [task-control-rust.vercel.app](https://task-control-rust.vercel.app) — sign in with Google.
 The demo is **read-only** for visitors and uses fictitious data from an invented company, *Lumen Works*.
 
+**The problem:** teams lose track of who owns what and what is late. Task Control keeps tasks, deadlines
+and workload in one place and turns them into short, actionable insights for each member.
+
+## Screenshots
+
+> All data in these screenshots is **fictitious**: an invented company (*Lumen Works*), invented people
+> and invented tasks. No real person or company appears anywhere in the demo.
+
+<img alt="All Tasks page: table of 50+ fictitious tasks with search, filters by status, assignee, project, flag and deadline range, deadline badges and an Export CSV button" src="docs/images/tasks.png" width="100%">
+
+<img alt="Notification preview: a fictitious member's email digest with an overdue task, tasks due this week, workload and recently completed work" src="docs/images/notifications.png" width="100%">
+
 ## Features
 
 - **Tasks** — table with search, filters (status, assignee, project, flag, deadline range), sorting,
@@ -28,20 +40,10 @@ The demo is **read-only** for visitors and uses fictitious data from an invented
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B[Browser] -->|Google OAuth| SA[Supabase Auth]
-  B --> P[proxy.ts<br/>session refresh]
-  P --> UI[App Router pages<br/>React Query + Zustand]
-  UI --> API[Route handlers<br/>Zod validation · requireUser / requireEditor]
-  C[Claude Code / Desktop] -->|Bearer PAT| MCP["/api/mcp<br/>read-only tools"]
-  API --> DB[(Postgres<br/>RLS · triggers · RPC)]
-  MCP -->|security-definer fns<br/>token hashed in DB| DB
-  API --> INS[Insights service]
-  INS --> R[Rules engine]
-  INS -.optional.-> G[Gemini]
-  INS -.optional.-> H[Claude Haiku]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.png">
+  <img alt="Architecture: the browser signs in with Google through Supabase Auth and uses a Next.js app backed by Postgres with row level security; Claude clients call read-only MCP tools with personal access tokens; insights come from a rules engine with optional Gemini and Claude Haiku." src="docs/diagrams/architecture.png" width="100%">
+</picture>
 
 ```
 src/
@@ -83,7 +85,7 @@ insert into public.workspace_editors (email) values ('you@example.com');
 ### Quality checks
 
 ```bash
-npm run typecheck && npm run lint && npm test && npm run build   # 215+ unit tests
+npm run typecheck && npm run lint && npm test && npm run build   # 215 unit tests
 npx supabase test db                                              # 36 pgTAP tests
 ```
 
