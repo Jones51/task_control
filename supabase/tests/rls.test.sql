@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(31);
+select plan(36);
 
 -- ── Structure ───────────────────────────────────────────────────────────────
 
@@ -42,6 +42,10 @@ select throws_ok(
 );
 
 -- ── Auth trigger ────────────────────────────────────────────────────────────
+
+-- Editors (managed by the owner). Only editors get a member created on sign-in.
+insert into public.workspace_editors (email) values
+  ('cora@lumenworks.example'), ('dev@lumenworks.example'), ('eli.north@lumenworks.example');
 
 -- 1. Existing member is linked by email; no duplicate is created.
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
@@ -104,6 +108,15 @@ select is(
   (select user_id from public.members where id = '00000000-0000-0000-0000-0000000000a2'),
   '11111111-0000-0000-0000-000000000005'::uuid,
   'confirming the email links the member'
+);
+
+-- 6. A visitor (not an editor, no member with that email) is not stored.
+insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data) values
+  ('11111111-0000-0000-0000-000000000006', 'visitor@example.com', now(), '{"full_name": "Demo Visitor"}');
+select is(
+  (select count(*)::int from public.members where email = 'visitor@example.com'),
+  0,
+  'a non-editor sign-in does not create a member'
 );
 
 -- ── Task fixtures ───────────────────────────────────────────────────────────
@@ -215,6 +228,25 @@ delete from public.tasks where id = '00000000-0000-0000-0000-0000000000c1';
 select is_empty(
   $$select 1 from public.task_assignees where task_id = '00000000-0000-0000-0000-0000000000c1'$$,
   'deleting a task cascades to its assignees'
+);
+
+reset role;
+
+-- ── Signed-in viewers (not editors) are read-only ──────────────────────────
+
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "11111111-0000-0000-0000-000000000006", "role": "authenticated"}';
+
+select is((select public.is_editor()), false, 'a visitor is not an editor');
+select ok((select count(*) from public.tasks) > 0, 'viewers can read tasks');
+select throws_ok(
+  $$insert into public.projects (name) values ('Viewer project')$$,
+  '42501', null, 'viewers cannot insert'
+);
+select is_empty(
+  $$update public.tasks set title = 'Hijacked' returning id$$,
+  'viewers cannot update tasks'
 );
 
 reset role;
