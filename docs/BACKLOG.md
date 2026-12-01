@@ -140,7 +140,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 **Owns:** `.github/workflows/**`
 - On PR: install, typecheck, lint, unit tests, build. Cache npm.
 
-## ⬜ T13 — Security review · Opus high (read-only)
+## ✅ T13 — Security review · Opus high (read-only)
 - RLS policies, auth flow, API input validation, XSS in previews, prompt injection paths, secrets,
   MCP token handling, and a scan for any real names or company data. Output: findings report.
 

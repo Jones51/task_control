@@ -19,6 +19,7 @@ study in the README: it shows which model did what, at what effort, and how much
 | T12 | Haiku 5.5 · low | 1.2 min | 56k | 0 | yes* | Two jobs: app checks and database (Supabase in the runner + pgTAP). *Validated as YAML only; first real run happens on GitHub |
 | T15 | Opus 5.5 · medium | 14.7 min | 220k | 0 | yes | Personal access tokens (hash only, column grants, one-way revoke) + `/api/mcp` with 6 read-only tools; auth via security-definer functions that hash the raw token in Postgres, so no service-role key. Verified live with curl and 24 ad-hoc pgTAP checks. Caught a seed/test collision in T1's suite |
 | T15 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Made `rls.test.sql` seed-independent (it would have failed the CI database job); 31/31 pass with and without seed |
+| T13 | Opus 5.5 · default (medium) | 2.9 min | 109k | 0 | yes | Static review: 0 critical, 2 high, 2 medium, 6 low. First attempt at effort high was cut off by the usage limit; rerun at default effort with a "read purposefully" instruction |
 | Wave 3 housekeeping | Opus 5.5 · high (orchestrator) | — | — | — | yes | Fixed a critical cross-spawn advisory pulled in by the shadcn CLI and moved shadcn to devDependencies |
 | Wave 2 integration | Opus 5.5 · high (orchestrator) | — | — | — | yes | Hoisted QueryProvider; pinned Supabase CLI 3.5.0; integration smoke test of the data layer on a local stack (RLS, trigger, RPC, CRUD, restrict) passed |
 | T1 follow-up | Opus 5.5 · high (orchestrator) | — | — | — | yes | Tightened `linkSchema` in the domain contract to match the DB check |
@@ -32,3 +33,4 @@ study in the README: it shows which model did what, at what effort, and how much
 - **Agents skip what they can't easily run.** Neither T5 nor T6 exercised a real database or browser; the orchestrator closed that gap with an integration smoke test. Lesson: put "how to verify end-to-end" into the spec, not just the DoD commands.
 - **Tooling drift.** The newest Supabase CLI tried to pull a Docker image matching the remote project's API version, which doesn't exist; the local stack only started after bypassing the linked-project cache.
 - **Cross-checking between agents pays off.** T15, while testing its own migration, found that T1's SQL test only passed on an empty database — something T1, T2 and the T12 CI author each missed in isolation.
+- **Usage limits are a real constraint.** Running T11 (Playwright) and T13 (Opus, high effort) in parallel hit the 5-hour plan limit. From then on agents ran one at a time at default effort, with checkpoints.
