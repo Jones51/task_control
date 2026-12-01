@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { useMe } from "@/features/my-tasks/hooks/use-me";
 import { cn } from "@/lib/utils";
 import { SidebarNav } from "./SidebarNav";
 import { UserMenu } from "./UserMenu";
@@ -25,6 +26,7 @@ function Brand({ collapsed = false }: { collapsed?: boolean }) {
  * Pages render inside <main>; use <PageHeader /> for the page title.
  */
 export function AppShell({ user, children }: { user: CurrentUser; children: React.ReactNode }) {
+  const me = useMe();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -81,6 +83,11 @@ export function AppShell({ user, children }: { user: CurrentUser; children: Reac
           <div id="topbar-slot" className="min-w-0 flex-1" />
           <UserMenu user={user} />
         </header>
+        {me.data && !me.data.canEdit && (
+          <div role="note" className="border-b bg-muted px-4 py-1.5 text-center text-xs text-muted-foreground">
+            Read-only demo — you can explore everything; only the owner can make changes.
+          </div>
+        )}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
       </div>
     </div>

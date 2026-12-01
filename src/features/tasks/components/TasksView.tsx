@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useCanEdit } from "@/features/my-tasks/hooks/use-me";
 import { AlertTriangle, Download, ListChecks, Plus, SearchX } from "lucide-react";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -25,6 +26,7 @@ export function TasksView() {
   const toggleSort = useTaskViewStore((s) => s.toggleSort);
   const clearFilters = useTaskViewStore((s) => s.clearFilters);
   const del = useDeleteTask();
+  const canEdit = useCanEdit();
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null);
@@ -63,10 +65,12 @@ export function TasksView() {
               <Download aria-hidden className="size-4" />
               Export CSV
             </Button>
-            <Button onClick={openCreate}>
-              <Plus aria-hidden className="size-4" />
-              New task
-            </Button>
+            {canEdit && (
+              <Button onClick={openCreate}>
+                <Plus aria-hidden className="size-4" />
+                New task
+              </Button>
+            )}
           </>
         }
       />
@@ -95,12 +99,14 @@ export function TasksView() {
           <EmptyState
             icon={ListChecks}
             title="No tasks yet"
-            description="Create your first task to get started."
+            description={canEdit ? "Create your first task to get started." : "No tasks have been created yet."}
             action={
-              <Button onClick={openCreate}>
-                <Plus aria-hidden className="size-4" />
-                New task
-              </Button>
+              canEdit ? (
+                <Button onClick={openCreate}>
+                  <Plus aria-hidden className="size-4" />
+                  New task
+                </Button>
+              ) : undefined
             }
           />
         ) : visible.length === 0 ? (

@@ -49,6 +49,7 @@ function Loading() {
 
 export function MyTasksView() {
   const me = useMe();
+  const canEdit = me.data?.canEdit === true;
   const tasks = useTasks();
   const statuses = useStatuses();
   const update = useUpdateTask();
@@ -139,7 +140,7 @@ export function MyTasksView() {
                         key={t.id}
                         task={t}
                         onOpen={setDetail}
-                        onMarkDone={g.key === "completed" ? undefined : markDone}
+                        onMarkDone={g.key === "completed" || !canEdit ? undefined : markDone}
                         markDonePending={update.isPending && update.variables?.id === t.id}
                       />
                     ))}

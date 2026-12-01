@@ -10,6 +10,7 @@ describe("mapError", () => {
     expect(mapError({ code: "23503" }, "write")).toMatchObject({ status: 400, message: expect.stringContaining("does not exist") });
     expect(mapError({ code: "23514" })).toMatchObject({ code: "invalid_input", status: 400 });
     expect(mapError({ code: "P0002" })).toMatchObject({ code: "not_found", status: 404 });
+    expect(mapError({ code: "42501" })).toMatchObject({ code: "forbidden", status: 403 });
   });
 
   it("maps NotFoundError and InvalidInputError", () => {

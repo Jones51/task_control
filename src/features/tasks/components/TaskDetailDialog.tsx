@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
+import { useCanEdit } from "@/features/my-tasks/hooks/use-me";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function TaskDetailDialog({ task, onOpenChange, onEdit }: Props) {
+  const canEdit = useCanEdit();
   return (
     <Dialog open={task !== null} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
@@ -58,7 +60,7 @@ export function TaskDetailDialog({ task, onOpenChange, onEdit }: Props) {
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 Close
               </Button>
-              <Button onClick={() => onEdit(task)}>Edit</Button>
+              {canEdit && <Button onClick={() => onEdit(task)}>Edit</Button>}
             </DialogFooter>
           </>
         )}

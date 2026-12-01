@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { z } from "zod";
+import { requireEditor } from "@/lib/auth/require-editor";
 import { requireUser, type AuthContext } from "@/lib/auth/require-user";
 import { errorResponse, parseBody, parseId } from "./http";
 
@@ -28,7 +29,7 @@ export function lookupCollectionHandlers<T, S extends z.ZodType>(repo: LookupRep
       }
     },
     async POST(request: Request) {
-      const auth = await requireUser();
+      const auth = await requireEditor();
       if (auth instanceof NextResponse) return auth;
       try {
         const input = await parseBody(request, schema);
@@ -44,7 +45,7 @@ export function lookupCollectionHandlers<T, S extends z.ZodType>(repo: LookupRep
 export function lookupItemHandlers<T, S extends z.ZodType>(repo: LookupRepository<T, z.output<S>>, schema: S) {
   return {
     async PUT(request: Request, { params }: ItemContext) {
-      const auth = await requireUser();
+      const auth = await requireEditor();
       if (auth instanceof NextResponse) return auth;
       try {
         const id = parseId((await params).id);
@@ -55,7 +56,7 @@ export function lookupItemHandlers<T, S extends z.ZodType>(repo: LookupRepositor
       }
     },
     async DELETE(_request: Request, { params }: ItemContext) {
-      const auth = await requireUser();
+      const auth = await requireEditor();
       if (auth instanceof NextResponse) return auth;
       try {
         const id = parseId((await params).id);

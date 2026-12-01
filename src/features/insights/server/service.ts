@@ -52,6 +52,8 @@ export interface GenerateDeps {
   config: InsightsConfig;
   /** Atomically consumes one LLM generation; resolves false when over the daily limit. */
   consumeQuota: (limit: number) => Promise<boolean>;
+  /** Only editors may use LLM providers; everyone else always gets rules. Default true. */
+  canUseLlm?: boolean;
   /** Override for tests. `null` = key missing. Defaults to `createLlmProvider(config)`. */
   llmProvider?: InsightProvider | null;
   /** Rules provider override for tests. */
@@ -75,7 +77,7 @@ export async function generateInsights(ctx: InsightContext, deps: GenerateDeps):
   const { config, consumeQuota } = deps;
   const rules = deps.rules ?? rulesProvider;
 
-  if (config.provider === "rules") return runRules(rules, ctx, rules.name);
+  if (config.provider === "rules" || deps.canUseLlm === false) return runRules(rules, ctx, rules.name);
 
   const llm = deps.llmProvider === undefined ? createLlmProvider(config) : deps.llmProvider;
   if (!llm) {

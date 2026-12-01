@@ -39,6 +39,15 @@ describe("generateInsights", () => {
     expect(consumeQuota).not.toHaveBeenCalled();
   });
 
+  it("viewers (canUseLlm=false) always get rules and never consume quota", async () => {
+    const consumeQuota = vi.fn(async () => true);
+    const llm = fakeProvider("anthropic", async () => llmInsights);
+    const result = await generateInsights(ctx, { config: config({}), consumeQuota, llmProvider: llm, canUseLlm: false });
+    expect(result).toEqual({ insights: ruleInsights, source: "rules" });
+    expect(consumeQuota).not.toHaveBeenCalled();
+    expect(llm.generate).not.toHaveBeenCalled();
+  });
+
   it("returns the LLM result and consumes one unit of quota", async () => {
     const consumeQuota = vi.fn(async () => true);
     const llm = fakeProvider("anthropic", async () => llmInsights);

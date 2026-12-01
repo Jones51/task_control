@@ -66,6 +66,8 @@ export function mapError(error: unknown, operation: Operation = "write"): Mapped
         : { code: "invalid_input", status: 400, message: "A referenced record does not exist.", log: false };
     case "23514":
       return { code: "invalid_input", status: 400, message: "A value violates a database constraint.", log: false };
+    case "42501":
+      return { code: "forbidden", status: 403, message: "This is a read-only demo. Only the workspace owner can make changes.", log: false };
     case "P0002":
       return { code: "not_found", status: 404, message: "Resource not found.", log: false };
     default:

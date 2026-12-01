@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, Trash2 } from "lucide-react";
+import { useCanEdit } from "@/features/my-tasks/hooks/use-me";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -62,6 +63,7 @@ interface TasksTableProps {
 }
 
 export function TasksTable({ tasks, sort, onSort, onOpen, onEdit, onDelete }: TasksTableProps) {
+  const canEdit = useCanEdit();
   return (
     <div className="rounded-xl border">
       <Table className="min-w-[56rem]">
@@ -107,12 +109,16 @@ export function TasksTable({ tasks, sort, onSort, onOpen, onEdit, onDelete }: Ta
                   <FlagDot color={task.flagColor} />
                 </TableCell>
                 <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
-                  <Button variant="ghost" size="icon-sm" disabled={pending} aria-label={`Edit ${task.title}`} onClick={() => onEdit(task)}>
-                    <Pencil aria-hidden />
-                  </Button>
-                  <Button variant="ghost" size="icon-sm" disabled={pending} aria-label={`Delete ${task.title}`} onClick={() => onDelete(task)}>
-                    <Trash2 aria-hidden />
-                  </Button>
+                  {canEdit && (
+                    <>
+                      <Button variant="ghost" size="icon-sm" disabled={pending} aria-label={`Edit ${task.title}`} onClick={() => onEdit(task)}>
+                        <Pencil aria-hidden />
+                      </Button>
+                      <Button variant="ghost" size="icon-sm" disabled={pending} aria-label={`Delete ${task.title}`} onClick={() => onDelete(task)}>
+                        <Trash2 aria-hidden />
+                      </Button>
+                    </>
+                  )}
                 </TableCell>
               </TableRow>
             );
