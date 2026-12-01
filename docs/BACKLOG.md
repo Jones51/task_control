@@ -63,7 +63,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
   overdue, due-this-week, future and undated tasks. Mix of priorities, statuses, flags, 1–3 assignees.
 - Done when: `supabase db reset` loads it without errors.
 
-## ⬜ T3 — Authentication · Opus medium
+## ✅ T3 — Authentication · Opus medium
 **Owns:** `src/proxy.ts`, `src/lib/auth/**`, `src/app/login/**`, `src/app/auth/**`,
 `src/components/AuthProvider.tsx` (to be removed)
 - Session refresh in `proxy.ts` with `createServerClient` (`getAll`/`setAll`, copy cache headers);
@@ -72,7 +72,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - `requireUser()` helper for route handlers: returns the user + server client or a 401 `ApiError`.
 - Remove the client-side guard once the proxy covers it.
 
-## ⬜ T4 — App shell and UI kit · Sonnet medium
+## ✅ T4 — App shell and UI kit · Sonnet medium
 **Owns:** `src/components/**` (except AuthProvider), `src/app/layout.tsx`, `src/app/globals.css`, `components.json`
 - shadcn/ui setup (button, input, select, dialog, table, badge, dropdown-menu, sonner).
 - Sidebar layout: All Tasks, My Tasks, Notifications, Settings; user menu with sign out.

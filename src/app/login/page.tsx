@@ -19,12 +19,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="bg-white rounded-xl border border-slate-200 p-8 w-full max-w-sm text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900 mb-2">Task Control</h1>
-        <p className="text-slate-500 text-sm mb-8">Sign in to continue</p>
+      <div className="bg-card text-card-foreground rounded-xl border p-8 w-full max-w-sm text-center shadow-sm">
+        <h1 className="text-2xl font-bold mb-2">Task Control</h1>
+        <p className="text-muted-foreground text-sm mb-8">Sign in to continue</p>
 
         {error && (
-          <div role="alert" className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm mb-4">
+          <div role="alert" className="bg-destructive/10 text-destructive px-4 py-3 rounded-lg text-sm mb-4">
             {error}
           </div>
         )}

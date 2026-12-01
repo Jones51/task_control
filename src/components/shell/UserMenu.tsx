@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { LogOut } from "lucide-react";
-import { useAuth } from "@/components/AuthProvider";
+import type { CurrentUser } from "@/lib/auth/current-user";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -19,11 +20,9 @@ function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
-export function UserMenu() {
-  const { user, signOut } = useAuth();
-  const email = user?.email ?? "";
-  const name = (user?.user_metadata?.full_name as string | undefined) || email || "Account";
-  const avatarUrl = user?.user_metadata?.avatar_url as string | undefined;
+export function UserMenu({ user }: { user: CurrentUser }) {
+  const signOutForm = useRef<HTMLFormElement>(null);
+  const { name, email, avatarUrl } = user;
 
   return (
     <DropdownMenu>
@@ -47,11 +46,13 @@ export function UserMenu() {
           <ThemeToggle />
         </div>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => void signOut()}>
+        <DropdownMenuItem onClick={() => signOutForm.current?.requestSubmit()}>
           <LogOut />
           Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
+      {/* Plain POST so sign-out also works without JavaScript; the route checks the Origin. */}
+      <form ref={signOutForm} action="/auth/signout" method="post" hidden />
     </DropdownMenu>
   );
 }

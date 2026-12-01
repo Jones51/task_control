@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { cn } from "@/lib/utils";
 import { SidebarNav } from "./SidebarNav";
 import { UserMenu } from "./UserMenu";
+import type { CurrentUser } from "@/lib/auth/current-user";
 
 function Brand({ collapsed = false }: { collapsed?: boolean }) {
   return (
@@ -23,7 +24,7 @@ function Brand({ collapsed = false }: { collapsed?: boolean }) {
  * App shell: collapsible sidebar on md+, drawer below 768px, top bar with user menu.
  * Pages render inside <main>; use <PageHeader /> for the page title.
  */
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ user, children }: { user: CurrentUser; children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -78,7 +79,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Button>
           {/* Slot for a breadcrumb or page title; pages use <PageHeader /> in the content area. */}
           <div id="topbar-slot" className="min-w-0 flex-1" />
-          <UserMenu />
+          <UserMenu user={user} />
         </header>
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
       </div>
