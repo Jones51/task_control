@@ -55,7 +55,7 @@ New Supabase project, Google OAuth client, Vercel Preview env vars, Supabase CLI
 - Default statuses: To Do, In Progress, Blocked, Done.
 - Done when: `supabase db reset` runs clean locally and a SQL test proves anon cannot read `tasks`.
 
-## ⬜ T2 — Fictitious seed data · Haiku low
+## ✅ T2 — Fictitious seed data · Haiku low
 **Owns:** `supabase/seed.sql` · **Needs:** T1
 - Invented company *Lumen Works*, a product team of 8 invented members (`@lumenworks.example` emails),
   5 projects (e.g. Mobile App, Website, Onboarding, Data Platform, Customer Support).
