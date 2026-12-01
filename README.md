@@ -150,11 +150,3 @@ The rule was **cost of a mistake**, not size of the task:
   afterwards agents ran one at a time at default effort, with checkpoints.
 - **Clean room by instruction, verified by review.** Agents were told to work only in their worktree;
   each merge was checked with a diff review and a name scan.
-
-## Roadmap
-
-- End-to-end tests with Playwright (T11).
-- Remaining low-severity items from the security review (CSP headers, CSV formula escaping, token expiry).
-- Email/Slack/Teams delivery through the `NotificationChannel` interface.
-- Write tools for the MCP server, with confirmation.
-
